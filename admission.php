@@ -1,0 +1,119 @@
+<?php
+error_reporting(0);
+session_start();
+
+if (!isset($_SESSION['username'])) {   //if username is not set means redirecting the page to login page
+    header("location:login.php");
+} elseif ($_SESSION['usertype'] != "admin") { //if we enter student_home.php in my browser means redirecting the page to login page for security purpose
+    header("location:login.php");
+}
+
+$host = "127.0.0.1";
+$user = "root";
+$password = "";
+$db = "studentcollege";
+
+$data = mysqli_connect("127.0.0.1", $user, $password, $db);
+
+$sql = "select*from admission ";
+$result = mysqli_query($data, $sql);
+
+
+
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+
+    <meta charset="UTF-8">
+
+
+    <title>Applied for admission</title>
+    <?php include 'admin_css.php'; ?>
+    
+
+
+</head>
+
+<body>
+
+    <?php include 'admin_sidebar.php'; ?>
+    <div class="content">
+
+
+        <h1>applied for admission</h1>
+
+        <?php
+
+        if (isset($_SESSION['message'])) {
+            echo $_SESSION['message'];
+        }
+        unset($_SESSION['message']);
+        ?>
+        <br><br>
+        <center>
+            <table border="1px">
+                <tr>
+                    <th style="padding: 20px; font-size: 15px;">Name</th>
+                    <th style="padding: 20px; font-size: 15px;">Email</th>
+                    <th style="padding: 20px; font-size: 15px;">Phone</th>
+                    <th style="padding: 20px; font-size: 15px;">message</th>
+                   
+
+                </tr>
+                <tr>
+                    <?php
+                    while ($info = $result->fetch_assoc()) {
+                    ?>
+                        <td style="padding: 20px; font-size: 15px;background-color: skyblue;"><?php echo $info['name']; ?></td>
+                        <td style="padding: 20px; font-size: 15px;background-color: skyblue;"><?php echo $info['email']; ?></td>
+                        <td style="padding: 20px; font-size: 15px;background-color: skyblue;"><?php echo $info['phone']; ?></td>
+                        <td style="padding: 20px; font-size: 15px;background-color: skyblue;"><?php echo $info['message']; ?></td>
+
+             
+
+                </tr>
+            <?php
+                    }
+            ?>
+            </table>
+        </center>
+    </div>
+</body>
+
+<?php
+// session_start();
+if (!isset($_SESSION['username'])) {   //if username is not set means redirecting the page to login page
+    header("location:login.php");
+} elseif ($_SESSION['usertype'] != "admin") { //if we enter student_home.php in my browser means redirecting the page to login page for security purpose
+    header("location:login.php");
+}
+
+
+
+
+
+?>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin dashboard</title>
+</head>
+
+<body>
+
+    <h1>Admin Home</h1>
+    <a href="logout.php">Logout</a>
+
+
+</body>
+
+</html>
